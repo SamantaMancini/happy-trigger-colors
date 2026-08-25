@@ -1,0 +1,70 @@
+[gd_scene load_steps=5 format=3 uid="uid://s32s0njmrg5g"]
+
+[ext_resource type="Script" uid="uid://bst52yjt824vd" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="FontFile" uid="uid://cunu34q1ti7u6" path="res://assets/nes.ttf" id="2_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://buqd6cflgx0im" path="res://assets/cross.png" id="2_rkbax"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkbax"]
+size = Vector2(97, 98)
+
+[node name="Player" type="Node2D" groups=["bullet"]]
+script = ExtResource("1_oul6g")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -51.0
+offset_right = 50.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_g1dw6")
+theme_override_font_sizes/font_size = 100
+text = "X"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -130.0
+offset_right = 154.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_g1dw6")
+theme_override_font_sizes/font_size = 40
+text = "PRENDI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cross" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_rkbax")
+
+[node name="Bullet" type="Area2D" parent="."]
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bullet"]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_rkbax")
+
+[connection signal="body_entered" from="Bullet" to="." method="_on_bullet_body_entered"]
+[connection signal="body_exited" from="Bullet" to="." method="_on_bullet_body_exited"]
+[connection signal="input_event" from="Bullet" to="." method="_on_bullet_input_event"]

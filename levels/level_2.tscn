@@ -1,0 +1,476 @@
+[gd_scene load_steps=27 format=3 uid="uid://bnu73nyredn58"]
+
+[ext_resource type="Script" uid="uid://ehpt3g7geb8r" path="res://levels/level_2.gd" id="1_mi4ay"]
+[ext_resource type="Texture2D" uid="uid://csk2nqddcuhrc" path="res://assets/birthday_background.png" id="2_0srwa"]
+[ext_resource type="FontFile" uid="uid://cunu34q1ti7u6" path="res://assets/nes.ttf" id="2_pqqg8"]
+[ext_resource type="Texture2D" uid="uid://dtbvaar67ojam" path="res://assets/birthday_assets.png" id="5_dfjjl"]
+[ext_resource type="PackedScene" uid="uid://glywspe55vt6" path="res://items/item_drag.tscn" id="5_ilhis"]
+[ext_resource type="Texture2D" uid="uid://d0q5prgwrvgxf" path="res://assets/postcard.jpg" id="6_dfjjl"]
+[ext_resource type="Shader" uid="uid://caxja03c7f0gx" path="res://assets/buttons/materials/button.gdshader" id="6_ep78u"]
+[ext_resource type="Texture2D" uid="uid://qgj3jeq144ty" path="res://assets/buttons/play.png" id="6_ilhis"]
+[ext_resource type="PackedScene" uid="uid://s32s0njmrg5g" path="res://player/player.tscn" id="9_at1ld"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilhis"]
+size = Vector2(322, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilhis"]
+atlas = ExtResource("5_dfjjl")
+region = Rect2(272, 295, 210, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep78u"]
+atlas = ExtResource("5_dfjjl")
+region = Rect2(22, 24, 214, 226)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_at1ld"]
+shader = ExtResource("6_ep78u")
+shader_parameter/color_key = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.1
+shader_parameter/smoothness = 0.05
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dfjjl"]
+size = Vector2(32, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dfjjl"]
+shader = ExtResource("6_ep78u")
+shader_parameter/color_key = Color(0.027451, 0.0431373, 0.0627451, 1)
+shader_parameter/tolerance = 0.77
+shader_parameter/smoothness = 0.0
+
+[sub_resource type="Gradient" id="Gradient_0srwa"]
+offsets = PackedFloat32Array(0.1693, 0.38149, 0.672686)
+colors = PackedColorArray(0.961629, 0.961629, 0.961629, 1, 0.669716, 0.668704, 0.665188, 1, 0.0330724, 0.0330223, 0.0328487, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v5uil"]
+gradient = SubResource("Gradient_0srwa")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_pqqg8"]
+offsets = PackedFloat32Array(0, 0.511278, 1)
+colors = PackedColorArray(1, 0.831373, 0.196078, 1, 1, 0.466667, 0, 1, 0.228454, 0.106612, 0, 0.568627)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0srwa"]
+gradient = SubResource("Gradient_pqqg8")
+
+[sub_resource type="Curve" id="Curve_v5uil"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5722l"]
+curve = SubResource("Curve_v5uil")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ilhis"]
+particle_flag_disable_z = true
+gravity = Vector3(0, -98, 0)
+scale_curve = SubResource("CurveTexture_5722l")
+color_ramp = SubResource("GradientTexture1D_0srwa")
+turbulence_enabled = true
+turbulence_noise_scale = 1.8
+
+[sub_resource type="Animation" id="Animation_pqqg8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:theme_override_font_sizes/font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [20]
+}
+
+[sub_resource type="Animation" id="Animation_mi4ay"]
+resource_name = "scale"
+length = 2.0
+loop_mode = 1
+step = 0.00833333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:theme_override_font_sizes/font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [20, 25, 20]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0srwa"]
+_data = {
+&"RESET": SubResource("Animation_pqqg8"),
+&"scale": SubResource("Animation_mi4ay")
+}
+
+[sub_resource type="Environment" id="Environment_dfjjl"]
+background_mode = 3
+glow_enabled = true
+glow_blend_mode = 1
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_mi4ay")
+metadata/_edit_horizontal_guides_ = [212.0]
+
+[node name="Background" type="Node2D" parent="."]
+position = Vector2(984, 585)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(-23, -53)
+scale = Vector2(0.390988, 0.390625)
+texture = ExtResource("2_0srwa")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(1069, 604)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-108, 44)
+shape = SubResource("RectangleShape2D_ilhis")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(704, 451)
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2"]
+build_mode = 1
+polygon = PackedVector2Array(-11, -17, 26, 4, 32, 180, -11, 206)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(755, 646)
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D3"]
+position = Vector2(-63, 12)
+build_mode = 1
+polygon = PackedVector2Array(83, -49, 0, 0, 0, 24, 108, 23, 106, 3, 101, 1, 108, -34, 107, -46, 113, -50)
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(1165, 636)
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4"]
+build_mode = 1
+polygon = PackedVector2Array(-46, -28, 64, -28, 62, 44, -44, 43)
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+position = Vector2(857, 604)
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D5"]
+build_mode = 1
+polygon = PackedVector2Array(-20, 1, 12, 1, 3, 4, -14, 4)
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="."]
+position = Vector2(863, 585)
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D6"]
+build_mode = 1
+polygon = PackedVector2Array(-11, 2, 16, 2, 10, 4, -4, 4)
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="."]
+position = Vector2(1069, 602)
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D7"]
+build_mode = 1
+polygon = PackedVector2Array(-10, 6, -15, 4, 18, 4, 13, 6, 8, 7, 1, 7)
+
+[node name="Player" parent="." instance=ExtResource("9_at1ld")]
+position = Vector2(931, 568)
+scale = Vector2(0.2, 0.2)
+
+[node name="Node2D" type="Node2D" parent="."]
+process_mode = 1
+
+[node name="Gift" type="Node2D" parent="Node2D"]
+visible = false
+position = Vector2(728, 623)
+scale = Vector2(0.3, 0.3)
+
+[node name="GiftButton" type="TextureButton" parent="Node2D/Gift"]
+modulate = Color(10.884, 8.843, 10.204, 1)
+offset_right = 210.0
+offset_bottom = 190.0
+texture_normal = SubResource("AtlasTexture_ilhis")
+
+[node name="Label" type="Label" parent="Node2D/Gift"]
+visible = false
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 76.6667
+offset_top = -30.0
+offset_right = 154.667
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_pqqg8")
+theme_override_font_sizes/font_size = 40
+text = "Apri"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Balloons" type="Node2D" parent="Node2D"]
+position = Vector2(695, 570)
+scale = Vector2(0.5, 0.5)
+
+[node name="BallonButton" type="TextureButton" parent="Node2D/Balloons"]
+offset_right = 214.0
+offset_bottom = 226.0
+texture_normal = SubResource("AtlasTexture_ep78u")
+
+[node name="Label" type="Label" parent="Node2D/Balloons"]
+visible = false
+texture_filter = 1
+offset_left = 50.0
+offset_top = -33.3333
+offset_right = 188.0
+offset_bottom = -3.3333
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_pqqg8")
+theme_override_font_sizes/font_size = 40
+text = "Scoppia"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonNode3" type="Node2D" parent="Node2D"]
+position = Vector2(1061, 600)
+scale = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="Node2D/ButtonNode3"]
+visible = false
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -42.0
+offset_right = 76.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_pqqg8")
+theme_override_font_sizes/font_size = 0
+text = "Leggi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonTetris" type="TextureButton" parent="Node2D/ButtonNode3"]
+material = SubResource("ShaderMaterial_at1ld")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -18.0
+offset_right = 40.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_normal = ExtResource("6_dfjjl")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Tetris" type="Area2D" parent="Node2D/ButtonNode3"]
+position = Vector2(18, 0)
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/ButtonNode3/Tetris"]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_dfjjl")
+
+[node name="ButtonNode" type="Node2D" parent="Node2D"]
+position = Vector2(931, 609)
+scale = Vector2(0.5, 0.5)
+
+[node name="Button" type="TextureButton" parent="Node2D/ButtonNode"]
+modulate = Color(12.245, 10.205, 10.884, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_dfjjl")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+texture_normal = ExtResource("6_ilhis")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ButtonNode2" type="Node2D" parent="Node2D"]
+position = Vector2(937, 496)
+scale = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="Node2D/ButtonNode2"]
+visible = false
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -62.0
+offset_right = 102.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_pqqg8")
+theme_override_font_sizes/font_size = 40
+text = "Soffia"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonCandles" type="TextureButton" parent="Node2D/ButtonNode2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 100.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ItemDrag" parent="." instance=ExtResource("5_ilhis")]
+position = Vector2(1071, 593)
+motion_mode = 1
+
+[node name="ItemDrag2" parent="." instance=ExtResource("5_ilhis")]
+position = Vector2(851, 590)
+motion_mode = 1
+
+[node name="ItemDrag3" parent="." instance=ExtResource("5_ilhis")]
+position = Vector2(866, 570)
+motion_mode = 1
+
+[node name="Candles" type="Node2D" parent="."]
+position = Vector2(946, 486)
+
+[node name="PointLight2D" type="PointLight2D" parent="Candles"]
+position = Vector2(5.50002, 5.99999)
+color = Color(0.988783, 0.450945, 0, 1)
+texture = SubResource("GradientTexture2D_v5uil")
+texture_scale = 4.81
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Candles"]
+position = Vector2(1, 3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_ilhis")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Candles"]
+position = Vector2(29, 3)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_ilhis")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="Candles"]
+position = Vector2(15, 2)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_ilhis")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="Candles"]
+position = Vector2(36, 10)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_ilhis")
+
+[node name="GPUParticles2D5" type="GPUParticles2D" parent="Candles"]
+position = Vector2(-6, 10)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_ilhis")
+
+[node name="GPUParticles2D6" type="GPUParticles2D" parent="Candles"]
+position = Vector2(7, 13)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_ilhis")
+
+[node name="GPUParticles2D7" type="GPUParticles2D" parent="Candles"]
+position = Vector2(23, 12)
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_ilhis")
+
+[node name="Animation" type="Node2D" parent="."]
+visible = false
+position = Vector2(962, 451)
+
+[node name="Label" type="Label" parent="Animation"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.0
+offset_top = -17.5
+offset_right = 159.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_pqqg8")
+theme_override_font_sizes/font_size = 20
+text = "BUON COMPLEANNO AMORE MIO 
+TI AMO TANTISSIMO!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Animation"]
+libraries = {
+&"": SubResource("AnimationLibrary_0srwa")
+}
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TetrisImage" type="TextureRect" parent="CanvasLayer"]
+visible = false
+offset_left = 894.0
+offset_top = 479.0
+offset_right = 1194.0
+offset_bottom = 779.0
+mouse_filter = 2
+texture = ExtResource("6_dfjjl")
+expand_mode = 2
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.153778, 0.153771, 0.15375, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dfjjl")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(961, 532)
+zoom = Vector2(3.605, 3.605)
+
+[connection signal="mouse_entered" from="Node2D/Gift/GiftButton" to="." method="_on_gift_button_mouse_entered"]
+[connection signal="mouse_exited" from="Node2D/Gift/GiftButton" to="." method="_on_gift_button_mouse_exited"]
+[connection signal="pressed" from="Node2D/Gift/GiftButton" to="." method="_on_gift_button_pressed"]
+[connection signal="mouse_entered" from="Node2D/Balloons/BallonButton" to="." method="_on_ballon_button_mouse_entered"]
+[connection signal="mouse_exited" from="Node2D/Balloons/BallonButton" to="." method="_on_ballon_button_mouse_exited"]
+[connection signal="pressed" from="Node2D/Balloons/BallonButton" to="." method="_on_ballon_button_pressed"]
+[connection signal="mouse_entered" from="Node2D/ButtonNode3/ButtonTetris" to="." method="_on_button_tetris_mouse_entered"]
+[connection signal="mouse_exited" from="Node2D/ButtonNode3/ButtonTetris" to="." method="_on_button_tetris_mouse_exited"]
+[connection signal="pressed" from="Node2D/ButtonNode3/ButtonTetris" to="." method="_on_button_tetris_pressed"]
+[connection signal="body_entered" from="Node2D/ButtonNode3/Tetris" to="." method="_on_tetris_body_entered"]
+[connection signal="body_exited" from="Node2D/ButtonNode3/Tetris" to="." method="_on_tetris_body_exited"]
+[connection signal="mouse_entered" from="Node2D/ButtonNode2/ButtonCandles" to="." method="_on_button_candles_mouse_entered"]
+[connection signal="mouse_exited" from="Node2D/ButtonNode2/ButtonCandles" to="." method="_on_button_candles_mouse_exited"]
+[connection signal="pressed" from="Node2D/ButtonNode2/ButtonCandles" to="." method="_on_button_candles_pressed"]

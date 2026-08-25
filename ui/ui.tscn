@@ -1,0 +1,193 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqng6jv73tfw6"]
+
+[ext_resource type="Script" uid="uid://bpomuq3nrryt5" path="res://ui/ui.gd" id="1_nb4k0"]
+[ext_resource type="FontFile" uid="uid://cunu34q1ti7u6" path="res://assets/nes.ttf" id="2_ks8t7"]
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_nb4k0")
+
+[node name="Panel" type="Panel" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -686.0
+offset_top = -271.0
+offset_right = 731.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -163.5
+offset_top = 76.0
+offset_right = 153.5
+offset_bottom = 128.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 70
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title2" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.5
+offset_top = -26.0
+offset_right = 158.5
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 50
+text = "PRESS ENTER TO START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="menu_pause" type="VBoxContainer" parent="Panel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.5
+offset_top = -109.0
+offset_right = 156.5
+offset_bottom = 149.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Resume" type="Button" parent="Panel/menu_pause"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 60
+text = "Resume"
+
+[node name="Quit" type="Button" parent="Panel/menu_pause"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 60
+text = "QUIT"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 131.0
+offset_bottom = 105.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Bullet" type="Sprite2D" parent="VBoxContainer/ColorRect"]
+position = Vector2(64, 65)
+scale = Vector2(0.2, 0.2)
+region_enabled = true
+
+[node name="GridContainer" type="GridContainer" parent="."]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 1
+offset_left = 2.0
+offset_top = 32.0
+offset_right = 162.0
+offset_bottom = 192.0
+mouse_filter = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="GridContainer2" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 39.0
+offset_top = -34.0
+offset_right = 355.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="Label" type="Label" parent="GridContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 35
+text = "TOT CUBES:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Number" type="Label" parent="GridContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 35
+text = "TOT CUBES:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="_" type="Label" parent="GridContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 35
+text = "/"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Number2" type="Label" parent="GridContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ks8t7")
+theme_override_font_sizes/font_size = 35
+text = "/"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="RichTextLabel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -597.0
+offset_bottom = 300.0
+grow_horizontal = 0
+theme_override_fonts/normal_font = ExtResource("2_ks8t7")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Panel/menu_pause/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Panel/menu_pause/Quit" to="." method="_on_quit_pressed"]

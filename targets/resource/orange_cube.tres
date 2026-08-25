@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://bki7sa818yuei"]
+
+[ext_resource type="Script" uid="uid://da1w26hs0akhm" path="res://targets/resource/item_data.gd" id="1_qtssa"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_igcnp"]
+load_path = "res://.godot/imported/birthday_assets.png-7fbdaa307822fe92056007f05cd694bd.ctex"
+
+[resource]
+script = ExtResource("1_qtssa")
+counter = 1
+max_health = 5.0
+health = 5.0
+name = "orange"
+color = Color(0.698909, 0.396478, 0, 1)
+sprite = SubResource("CompressedTexture2D_igcnp")
+rect_region = Rect2(331, 51, 106, 155)

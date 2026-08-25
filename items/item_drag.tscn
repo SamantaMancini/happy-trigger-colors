@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://glywspe55vt6"]
+
+[ext_resource type="Script" uid="uid://dgl6td4uh71je" path="res://items/item_drag.gd" id="1_y8oou"]
+[ext_resource type="Texture2D" uid="uid://dtbvaar67ojam" path="res://assets/birthday_assets.png" id="3_8yooj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8eci"]
+size = Vector2(21, 8)
+
+[node name="ItemDrag" type="CharacterBody2D" groups=["items"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_y8oou")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_8yooj")
+region_enabled = true
+region_rect = Rect2(331, 51, 106, 155)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 11)
+shape = SubResource("RectangleShape2D_f8eci")

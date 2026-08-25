@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://b128ibtn358gq"]
+
+[ext_resource type="Script" uid="uid://da1w26hs0akhm" path="res://targets/resource/item_data.gd" id="1_fjk1q"]
+[ext_resource type="Texture2D" uid="uid://cinevjvigcwwm" path="res://assets/cake.png" id="2_fjk1q"]
+
+[resource]
+script = ExtResource("1_fjk1q")
+counter = 1
+max_health = 5.0
+health = 5.0
+name = "white"
+color = Color(1, 1, 1, 1)
+sprite = ExtResource("2_fjk1q")
+rect_region = Rect2(0, 0, 128, 128)

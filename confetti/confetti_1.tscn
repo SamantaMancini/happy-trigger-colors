@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://cg5tbgkrevoqh"]
+
+[ext_resource type="Script" uid="uid://dqkrt8qoyefw4" path="res://confetti/confetti.gd" id="1_mwx0d"]
+
+[sub_resource type="Curve" id="Curve_x40a6"]
+_data = [Vector2(0.0301075, 0.0992707), 0.0, 0.0, 0, 0, Vector2(0.99785, 0.246759), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Confetti" type="Node2D"]
+script = ExtResource("1_mwx0d")
+
+[node name="Node2D" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="red" type="CPUParticles2D" parent="Node2D"]
+amount = 30
+explosiveness = 0.6
+randomness = 0.2
+local_coords = true
+direction = Vector2(0, -1)
+gravity = Vector2(0, 100)
+initial_velocity_min = 65.04
+initial_velocity_max = 130.08
+angular_velocity_min = 280.97
+angular_velocity_max = 280.97
+linear_accel_min = 11.38
+linear_accel_max = 11.38
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_x40a6")
+color = Color(1, 0.321517, 0.592799, 1)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

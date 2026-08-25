@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcpbq3x5hiqbg"]
+
+[ext_resource type="Script" uid="uid://c2o6vn78ncf0u" path="res://globals/event_system.gd" id="1_hnwut"]
+
+[node name="EventSystem" type="Node"]
+script = ExtResource("1_hnwut")

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dl88wao5j804v"]
+
+[ext_resource type="Script" uid="uid://crswep0iwvkvv" path="res://items/scripts/item.gd" id="1_pxpuq"]
+[ext_resource type="Texture2D" uid="uid://dtbvaar67ojam" path="res://assets/birthday_assets.png" id="2_buahv"]
+
+[node name="Item" type="Node2D"]
+script = ExtResource("1_pxpuq")
+
+[node name="Item" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_buahv")
+region_enabled = true
+region_rect = Rect2(301, 292, 166, 192)

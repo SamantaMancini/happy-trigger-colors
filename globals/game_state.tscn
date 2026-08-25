@@ -1,0 +1,52 @@
+[gd_scene load_steps=16 format=3 uid="uid://bimgs6nvu47uh"]
+
+[ext_resource type="Script" uid="uid://dblqt1m5ifqno" path="res://globals/game_state.gd" id="1_wrrqy"]
+[ext_resource type="Resource" uid="uid://chlh10d1ise7n" path="res://targets/resource/blue_cube.tres" id="3_ptjfv"]
+[ext_resource type="Resource" uid="uid://bki7sa818yuei" path="res://targets/resource/orange_cube.tres" id="4_3v35h"]
+[ext_resource type="Resource" uid="uid://cwgbhljkvtn47" path="res://targets/resource/red_cube.tres" id="5_rf104"]
+[ext_resource type="Resource" uid="uid://b128ibtn358gq" path="res://targets/resource/white_cube.tres" id="6_ct0u0"]
+[ext_resource type="Resource" uid="uid://bi6u10ortb3mx" path="res://bullets/blue_bullet.tres" id="8_b4p6f"]
+[ext_resource type="Resource" uid="uid://b38u42jeiw8em" path="res://targets/resource/green_cube.tres" id="8_l48cs"]
+[ext_resource type="PackedScene" uid="uid://dl3hhu82jbnn0" path="res://confetti/confetti.tscn" id="8_rf104"]
+[ext_resource type="Resource" uid="uid://cb8of51710cno" path="res://bullets/red_bullet.tres" id="9_qsyr7"]
+[ext_resource type="Resource" uid="uid://cu28aq85l6roc" path="res://bullets/orange_bullet.tres" id="10_jbce8"]
+[ext_resource type="Resource" uid="uid://dvcxfqi5qg5mj" path="res://bullets/white_bullet.tres" id="11_i5q8i"]
+[ext_resource type="Resource" uid="uid://cnweurh0qldyb" path="res://bullets/green_bullet.tres" id="12_7ixgy"]
+[ext_resource type="PackedScene" uid="uid://cg5tbgkrevoqh" path="res://confetti/confetti_1.tscn" id="14_jbce8"]
+[ext_resource type="PackedScene" uid="uid://dswlfdv2gxon4" path="res://confetti/confetti_2.tscn" id="15_i5q8i"]
+[ext_resource type="PackedScene" uid="uid://cqng6jv73tfw6" path="res://ui/ui.tscn" id="15_jbce8"]
+
+[node name="GameState_1" type="Node"]
+process_mode = 3
+script = ExtResource("1_wrrqy")
+datas = Array[Dictionary]([{
+"blue": ExtResource("3_ptjfv"),
+"orange": ExtResource("4_3v35h"),
+"red": ExtResource("5_rf104"),
+"web_green": ExtResource("8_l48cs"),
+"white": ExtResource("6_ct0u0")
+}, {
+"blue": ExtResource("8_b4p6f"),
+"orange": ExtResource("10_jbce8"),
+"red": ExtResource("9_qsyr7"),
+"web_green": ExtResource("12_7ixgy"),
+"white": ExtResource("11_i5q8i")
+}, {
+"blue": 0,
+"orange": 0,
+"red": 0,
+"web_green": 0,
+"white": 0
+}])
+max_counter = 5
+margin = 80
+confetti = Array[PackedScene]([ExtResource("8_rf104"), ExtResource("14_jbce8"), ExtResource("15_i5q8i")])
+time = 1.0
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" parent="CanvasLayer" instance=ExtResource("15_jbce8")]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

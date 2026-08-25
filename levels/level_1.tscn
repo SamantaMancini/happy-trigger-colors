@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3 uid="uid://b7dtak3u6f3mk"]
+
+[ext_resource type="Script" uid="uid://cmr5jsuogtuol" path="res://levels/level_1.gd" id="1_l53as"]
+[ext_resource type="PackedScene" uid="uid://dl88wao5j804v" path="res://items/item.tscn" id="1_vn7o3"]
+[ext_resource type="Resource" uid="uid://chlh10d1ise7n" path="res://targets/resource/blue_cube.tres" id="2_jirdo"]
+[ext_resource type="Resource" uid="uid://bki7sa818yuei" path="res://targets/resource/orange_cube.tres" id="4_3sk1a"]
+[ext_resource type="Resource" uid="uid://cwgbhljkvtn47" path="res://targets/resource/red_cube.tres" id="5_08mmt"]
+[ext_resource type="PackedScene" uid="uid://bg1qqdl1ots3u" path="res://targets/cube/cube.tscn" id="5_n46q3"]
+[ext_resource type="Resource" uid="uid://b128ibtn358gq" path="res://targets/resource/white_cube.tres" id="6_5ot28"]
+[ext_resource type="Resource" uid="uid://b38u42jeiw8em" path="res://targets/resource/green_cube.tres" id="8_nmsli"]
+[ext_resource type="PackedScene" uid="uid://s32s0njmrg5g" path="res://player/player.tscn" id="9_3sk1a"]
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_l53as")
+
+[node name="Balloons" type="Node2D" parent="."]
+position = Vector2(972, 903)
+
+[node name="Item" parent="Balloons" instance=ExtResource("1_vn7o3")]
+item_data = ExtResource("2_jirdo")
+
+[node name="Hats" type="Node2D" parent="."]
+position = Vector2(1749, 170)
+
+[node name="Item2" parent="Hats" instance=ExtResource("1_vn7o3")]
+item_data = ExtResource("4_3sk1a")
+
+[node name="Candles" type="Node2D" parent="."]
+position = Vector2(345, 283)
+
+[node name="Item3" parent="Candles" instance=ExtResource("1_vn7o3")]
+item_data = ExtResource("5_08mmt")
+
+[node name="Cake" type="Node2D" parent="."]
+position = Vector2(1752, 924)
+
+[node name="Item4" parent="Cake" instance=ExtResource("1_vn7o3")]
+position = Vector2(-771, -745)
+item_data = ExtResource("6_5ot28")
+
+[node name="Gift" type="Node2D" parent="."]
+position = Vector2(185, 946)
+
+[node name="Item5" parent="Gift" instance=ExtResource("1_vn7o3")]
+item_data = ExtResource("8_nmsli")
+
+[node name="Cube" parent="." instance=ExtResource("5_n46q3")]
+position = Vector2(1525, 493)
+scale = Vector2(2.113, 2)
+
+[node name="Cube2" parent="." instance=ExtResource("5_n46q3")]
+position = Vector2(540, 222)
+scale = Vector2(2.113, 2)
+
+[node name="Cube3" parent="." instance=ExtResource("5_n46q3")]
+position = Vector2(467, 901)
+scale = Vector2(2.113, 2)
+
+[node name="Cube4" parent="." instance=ExtResource("5_n46q3")]
+position = Vector2(1533, 889)
+scale = Vector2(2.113, 2)
+
+[node name="Cube5" parent="." instance=ExtResource("5_n46q3")]
+position = Vector2(1327, 152)
+scale = Vector2(2.113, 2)
+
+[node name="Player" parent="." instance=ExtResource("9_3sk1a")]
+unique_name_in_owner = true
+position = Vector2(408, 337)
+player_game = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(951, 542)

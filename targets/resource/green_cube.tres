@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://b38u42jeiw8em"]
+
+[ext_resource type="Script" uid="uid://da1w26hs0akhm" path="res://targets/resource/item_data.gd" id="1_ryulx"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_igcnp"]
+load_path = "res://.godot/imported/birthday_assets.png-7fbdaa307822fe92056007f05cd694bd.ctex"
+
+[resource]
+script = ExtResource("1_ryulx")
+counter = 1
+max_health = 5.0
+health = 5.0
+name = "web_green"
+color = Color(0.067821, 0.409584, 0, 1)
+sprite = SubResource("CompressedTexture2D_igcnp")
+rect_region = Rect2(301, 292, 166, 192)
